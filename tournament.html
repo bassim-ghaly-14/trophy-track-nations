@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tournament Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <img src="logo1.PNG" alt="" class="logo">
+    </div>
+  </header>
+  <div class="container">
+    <h1 id="tournamentName">Tournament Name</h1>
+
+    <!-- صورة الكأس -->
+    <img id="trophy" src="" alt="Trophy">
+
+    <div class="info">
+      <div class="card small">
+          <div class="head">Next-Host & Tournament Begins At:</div>
+            <strong id="tourstart"></strong>
+          </div>
+          <div class="card ">
+            <div class="head">Number of Groups</div>
+            <strong id="groups"></strong>
+          </div>
+          <div class="card ">
+            <div class="head">Teams in Each Group ( TOTAL )</div>
+            <strong id="teams"></strong>
+          </div>
+          <div class="card ">
+            <div class="head">Tournament Edition</div>
+            <strong id="editionsdone"></strong>
+          </div>
+          <div class="card ">
+            <div class="head">Champion Title Holder</div>
+            <strong id="current"></strong>
+          </div>
+          <div class="card ">
+            <div class="head">Most Titles Winner</div>
+            <strong id="mosttitles"></strong>
+          </div>
+          <div class="card ">
+            <div class="head">Different Champions</div>
+            <strong id="different"></strong>
+          </div>
+        </div>
+    </div>
+
+    <div class="hometable">
+    <!-- جدول الأبطال -->
+    <table id="tournamentTable">
+      <thead>
+        <tr>
+          <th>Participating Nations 🔢</th>
+          <th>Host 📍</th>
+          <th>Year 🗓️</th>
+          <th>Winner 🥇</th>
+          <th>Runner-up 🥈</th>
+          <th>Bronze Medal 🥉</th>
+          <th>Fourth Place</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- بيانات البطولات -->
+      </tbody>
+    </table>
+    </div>
+    <div class="buttonstour">
+      <button onclick="window.location.href='compare.html'">Compare</button>
+      <button onclick="window.location.href='index.html'">Back to Home</button>
+    </div>
+  </div>
+  <!-- FOOTER -->
+<footer class="sudden-death">&copy; 2026 <span>TROPHY-TRACK</span> All Rights Reserved.</footer>
+
+  <script>
+    // ===== بيانات نموذجية =====
+    const tournamentsData = {
+      worldCup: { name: 'FIFA World Cup', 
+                  trophy: 'fifa.PNG',
+                  starting:'Canada & Mexico & United States in 2026',
+                  groupsn:'12 GROUPS',
+                  teamsn:'4 TEAMS · 48',
+                  editionsn:'22 EDITIONS',
+                  currentch:'Argentina',
+                  mosttitled: 'Brazil - 5 TIMES',
+                  differentch: '8 National TEAMS',
+      editions: [
+        { year: 2022, winner: 'Argentina', host: 'Qatar' , runnerup: 'France', bronze: 'Croatia', four: 'Morocco',pnations: '32 Nations' },
+        { year: 2018, winner: 'France', host: 'Russia' , runnerup: 'Croatia', bronze: 'Belgium', four: 'England',pnations: '32 Nations' },
+        { year: 2014, winner: 'Germany', host: 'Brazil' , runnerup: 'Argentina', bronze: 'Netherlands', four: 'Brazil',pnations: '32 Nations' },
+        { year: 2010, winner: 'Spain', host: 'South Africa' , runnerup: 'Netherlands', bronze: 'Germany', four: 'Uruguay',pnations: '32 Nations' },
+        { year: 2006, winner: 'Italy', host: 'Germany' , runnerup: 'France', bronze: 'Germany', four: 'Portugal',pnations: '32 Nations' },
+        { year: 2002, winner: 'Brazil', host: 'South Korea & Japan' , runnerup: 'Germany', bronze: 'Turkey', four: 'South Korea',pnations: '32 Nations' },
+        { year: 1998, winner: 'France', host: 'France' , runnerup: 'Brazil', bronze: 'Croatia', four: 'Netherlands',pnations: '32 Nations' },
+        { year: 1994, winner: 'Brazil', host: 'United States' , runnerup: 'Italy', bronze: 'Sweden', four: 'Bulgaria',pnations: '24 Nations' },
+        { year: 1990, winner: 'Germany', host: 'Italy' , runnerup: 'Argentina', bronze: 'Italy', four: 'England',pnations: '24 Nations' },
+        { year: 1986, winner: 'Argentina', host: 'Mexico' , runnerup: 'Germany', bronze: 'France', four: 'Belgium',pnations: '24 Nations' },
+        { year: 1982, winner: 'Italy', host: 'Spain' , runnerup: 'Germany', bronze: 'Poland', four: 'France',pnations: '24 Nations' },
+        { year: 1978, winner: 'Argentina', host: 'Argentina' , runnerup: 'Netherlands', bronze: 'Brazil', four: 'Italy',pnations: '16 Nations' },
+        { year: 1974, winner: 'Germany', host: 'Germany' , runnerup: 'Netherlands', bronze: 'Poland', four: 'Brazil',pnations: '16 Nations' },
+        { year: 1970, winner: 'Brazil', host: 'Mexico' , runnerup: 'Italy', bronze: 'Germany', four: 'Uruguay',pnations: '16 Nations' },
+        { year: 1966, winner: 'England', host: 'England' , runnerup: 'Germany', bronze: 'Portugal', four: 'Soviet Union',pnations: '16 Nations' },
+        { year: 1962, winner: 'Brazil', host: 'Chile' , runnerup: 'Czech & Slovakia', bronze: 'Chile', four: 'Yugoslavia',pnations: '16 Nations' },
+        { year: 1958, winner: 'Brazil', host: 'Sweden' , runnerup: 'Sweden', bronze: 'France', four: 'Germany',pnations: '16 Nations' },
+        { year: 1954, winner: 'Germany', host: 'Switzerland' , runnerup: 'Hungary', bronze: 'Austria', four: 'Uruguay',pnations: '16 Nations' },
+        { year: 1950, winner: 'Uruguay', host: 'Brazil' , runnerup: 'Brazil', bronze: 'Sweden', four: 'Spain',pnations: '13 Nations' },
+        { year: 1938, winner: 'Italy', host: 'France' , runnerup: 'Hungary', bronze: 'Brazil', four: 'Sweden',pnations: '15 Nations' },
+        { year: 1934, winner: 'Italy', host: 'Italy' , runnerup: 'Czech & Slovakia', bronze: 'Germany', four: 'Austria',pnations: '16 Nations' },
+        { year: 1930, winner: 'Uruguay', host: 'Uruguay' , runnerup: 'Argentina', bronze: 'United States', four: 'Yugoslavia',pnations: '13 Nations' },
+      ]},
+      euro: { name: 'UEFA European Championship', 
+              trophy: 'euro.PNG',
+              starting:'England & Ireland & Scotland & Wales in 2028',
+              groupsn:'6 GROUPS',
+              teamsn:'4 TEAMS · 24',
+              editionsn:'17 EDITIONS',
+              currentch:'Spain',
+              mosttitled: 'Spain - 4 TIMES',
+              differentch: '10 National TEAMS',
+      editions: [
+        { year: 2024, winner: 'Spain', host: 'Germany' , runnerup: 'England', bronze: '', four: '',pnations: '24 Nations' },
+        { year: 2020, winner: 'Italy', host: 'Pan-Europe' , runnerup: 'England', bronze: '', four: '',pnations: '24 Nations' },
+        { year: 2016, winner: 'Portugal', host: 'France' , runnerup: 'France', bronze: '', four: '',pnations: '24 Nations' },
+        { year: 2012, winner: 'Spain', host: 'Poland & Ukraine' , runnerup: 'Italy', bronze: '', four: '',pnations: '16 Nations' },
+        { year: 2008, winner: 'Spain', host: 'Austria & Switzerland' , runnerup: 'Germany', bronze: '', four: '',pnations: '16 Nations' },
+        { year: 2004, winner: 'Greece', host: 'Portugal' , runnerup: 'Portugal', bronze: '', four: '',pnations: '16 Nations' },
+        { year: 2000, winner: 'France', host: 'Belgium & Netherlands' , runnerup: 'Italy', bronze: '', four: '',pnations: '16 Nations' },
+        { year: 1996, winner: 'Germany', host: 'England' , runnerup: 'Czech Republic', bronze: '', four: '',pnations: '16 Nations' },
+        { year: 1992, winner: 'Denmark', host: 'Sweden' , runnerup: 'Germany', bronze: '', four: '',pnations: '8 Nations' },
+        { year: 1988, winner: 'Netherlands', host: 'Germany' , runnerup: 'Soviet Union', bronze: '', four: '',pnations: '8 Nations' },
+        { year: 1984, winner: 'France', host: 'France' , runnerup: 'Spain', bronze: '', four: '',pnations: '8 Nations' },
+        { year: 1980, winner: 'Germany', host: 'Italy' , runnerup: 'Belgium', bronze: 'Czech & Slovakia', four: 'Italy',pnations: '8 Nations' },
+        { year: 1976, winner: 'Czech & Slovakia', host: 'Yugoslavia' , runnerup: 'Germany', bronze: 'Netherlands', four: 'Yugoslavia',pnations: '4 Nations' },
+        { year: 1972, winner: 'Germany', host: 'Belgium' , runnerup: 'Soviet Union', bronze: 'Belgium', four: 'Hungary',pnations: '4 Nations' },
+        { year: 1968, winner: 'Italy', host: 'Italy' , runnerup: 'Yugoslavia', bronze: 'England', four: 'Soviet Union',pnations: '4 Nations' },
+        { year: 1964, winner: 'Spain', host: 'Spain' , runnerup: 'Soviet Union', bronze: 'Hungary', four: 'Denmark',pnations: '4 Nations' },
+        { year: 1960, winner: 'Soviet Union', host: 'France' , runnerup: 'Yugoslavia', bronze: 'Czech & Slovakia', four: 'France',pnations: '4 Nations' },
+      ]},
+      afcon: { name: 'Africa Cup of Nations',
+              trophy: 'caf.PNG',
+              starting:'Kenya & Tanzania & Uganda in 2027',
+              groupsn:'6 GROUPS',
+              teamsn:'4 TEAMS · 24',
+              editionsn:'35 EDITIONS',
+              currentch:'Senegal',
+              mosttitled: 'Egypt - 7 TIMES',
+              differentch: '15 National TEAMS',
+      editions: [
+        { year: 2025, winner: 'Senegal', host: 'Morocco', runnerup: 'Morocco', bronze: 'Nigeria', four: 'Egypt',pnations: '24 Nations' },
+        { year: 2023, winner: 'Ivory Coast', host: 'Ivory Coast', runnerup: 'Nigeria', bronze: 'South Africa', four: 'DR Congo',pnations: '24 Nations' },
+        { year: 2021, winner: 'Senegal', host: 'Cameroon', runnerup: 'Egypt', bronze: 'Cameroon', four: 'Burkina Faso',pnations: '24 Nations' },
+        { year: 2019, winner: 'Algeria', host: 'Egypt', runnerup: 'Senegal', bronze: 'Nigeria', four: 'Tunisia',pnations: '24 Nations' },
+        { year: 2017, winner: 'Cameroon', host: 'Gabon', runnerup: 'Egypt', bronze: 'Burkina Faso', four: 'Ghana',pnations: '16 Nations' },
+        { year: 2015, winner: 'Ivory Coast', host: 'Equatorial Guinea', runnerup: 'Ghana', bronze: 'DR Congo', four: 'Equatorial Guinea',pnations: '16 Nations' },
+        { year: 2013, winner: 'Nigeria', host: 'South Africa', runnerup: 'Burkina Faso', bronze: 'Mali', four: 'Ghana',pnations: '16 Nations' },
+        { year: 2012, winner: 'Zambia', host: 'Equatorial Guinea & Gabon', runnerup: 'Ivory Coast', bronze: 'Mali', four: 'Ghana',pnations: '16 Nations' },
+        { year: 2010, winner: 'Egypt', host: 'Angola', runnerup: 'Ghana', bronze: 'Nigeria', four: 'Algeria',pnations: '15 Nations' },
+        { year: 2008, winner: 'Egypt', host: 'Ghana', runnerup: 'Cameroon', bronze: 'Ghana', four: 'Ivory Coast',pnations: '16 Nations' },
+        { year: 2006, winner: 'Egypt', host: 'Egypt', runnerup: 'Ivory Coast', bronze: 'Nigeria', four: 'Senegal',pnations: '16 Nations' },
+        { year: 2004, winner: 'Tunisia', host: 'Tunisia', runnerup: 'Morocco', bronze: 'Nigeria', four: 'Mali',pnations: '16 Nations' },
+        { year: 2002, winner: 'Cameroon', host: 'Mali', runnerup: 'Senegal', bronze: 'Nigeria', four: 'Mali',pnations: '16 Nations' },
+        { year: 2000, winner: 'Cameroon', host: 'Ghana & Nigeria', runnerup: 'Nigeria', bronze: 'South Africa', four: 'Tunisia',pnations: '16 Nations' },
+        { year: 1998, winner: 'Egypt', host: 'Burkina Faso', runnerup: 'South Africa', bronze: 'DR Congo', four: 'Burkina Faso',pnations: '16 Nations' },
+        { year: 1996, winner: 'South Africa', host: 'South Africa', runnerup: 'Tunisia', bronze: 'Zambia', four: 'Ghana',pnations: '15 Nations' },
+        { year: 1994, winner: 'Nigeria', host: 'Tunisia', runnerup: 'Zambia', bronze: 'Ivory Coast', four: 'Mali',pnations: '12 Nations' },
+        { year: 1992, winner: 'Ivory Coast', host: 'Senegal', runnerup: 'Ghana', bronze: 'Nigeria', four: 'Cameroon',pnations: '12 Nations' },
+        { year: 1990, winner: 'Algeria', host: 'Algeria', runnerup: 'Nigeria', bronze: 'Zambia', four: 'Senegal',pnations: '8 Nations' },
+        { year: 1988, winner: 'Cameroon', host: 'Morocco', runnerup: 'Nigeria', bronze: 'Algeria', four: 'Morocco',pnations: '8 Nations' },
+        { year: 1986, winner: 'Egypt', host: 'Egypt', runnerup: 'Cameroon', bronze: 'Ivory Coast', four: 'Morocco',pnations: '8 Nations' },
+        { year: 1984, winner: 'Cameroon', host: 'Ivory Coast', runnerup: 'Nigeria', bronze: 'Algeria', four: 'Egypt',pnations: '8 Nations' },
+        { year: 1982, winner: 'Ghana', host: 'Libya', runnerup: 'Libya', bronze: 'Zambia', four: 'Algeria',pnations: '8 Nations' },
+        { year: 1980, winner: 'Nigeria', host: 'Nigeria', runnerup: 'Algeria', bronze: 'Morocco', four: 'Egypt',pnations: '8 Nations' },
+        { year: 1978, winner: 'Ghana', host: 'Ghana', runnerup: 'Uganda', bronze: 'Nigeria', four: 'Tunisia',pnations: '8 Nations' },
+        { year: 1976, winner: 'Morocco', host: 'Ethiopia', runnerup: 'Guinea', bronze: 'Nigeria', four: 'Egypt',pnations: '8 Nations' },
+        { year: 1974, winner: 'DR Congo', host: 'Egypt', runnerup: 'Zambia', bronze: 'Egypt', four: 'Congo Republic',pnations: '8 Nations' },
+        { year: 1972, winner: 'Congo Republic', host: 'Cameroon', runnerup: 'Mali', bronze: 'Cameroon', four: 'DR Congo',pnations: '8 Nations' },
+        { year: 1970, winner: 'Sudan', host: 'Sudan', runnerup: 'Ghana', bronze: 'Egypt', four: 'Ivory Coast',pnations: '8 Nations' },
+        { year: 1968, winner: 'DR Congo', host: 'Ethiopia', runnerup: 'Ghana', bronze: 'Ivory Coast', four: 'Ethiopia',pnations: '8 Nations' },
+        { year: 1965, winner: 'Ghana', host: 'Tunisia', runnerup: 'Tunisia', bronze: 'Ivory Coast', four: 'Senegal',pnations: '6 Nations' },
+        { year: 1963, winner: 'Ghana', host: 'Ghana', runnerup: 'Sudan', bronze: 'Egypt', four: 'Ethiopia',pnations: '6 Nations' },
+        { year: 1962, winner: 'Ethiopia', host: 'Ethiopia', runnerup: 'Egypt', bronze: 'Tunisia', four: 'Uganda',pnations: '4 Nations' },
+        { year: 1959, winner: 'Egypt', host: 'Egypt', runnerup: 'Sudan', bronze: 'Ethiopia', four: '',pnations: '3 Nations' },
+        { year: 1957, winner: 'Egypt', host: 'Sudan', runnerup: 'Ethiopia', bronze: 'Sudan', four: '',pnations: '3 Nations' },
+      ]},
+      asiancup: { name: 'Asian Nations Cup', 
+                  trophy: 'afc.PNG',
+                  starting:'Saudi Arabia in 2027',
+                  groupsn:'6 GROUPS',
+                  teamsn:'4 TEAMS · 24',
+                  editionsn:'18 EDITIONS',
+                  currentch:'Qatar',
+                  mosttitled: 'Japan - 4 TIMES',
+                  differentch: '9 National TEAMS',
+      editions: [
+        { year: 2023, winner: 'Qatar', host: 'Qatar' , runnerup: 'Jordan', bronze: '', four: '',pnations: '24 Nations' },
+        { year: 2019, winner: 'Qatar', host: 'United Arab Emirates' , runnerup: 'Japan', bronze: '', four: '',pnations: '24 Nations' },
+        { year: 2015, winner: 'Australia', host: 'Australia' , runnerup: 'South Korea', bronze: 'United Arab Emirates', four: 'Iraq',pnations: '16 Nations' },
+        { year: 2011, winner: 'Japan', host: 'Qatar' , runnerup: 'Australia', bronze: 'South Korea', four: 'Uzbekistan',pnations: '16 Nations' },
+        { year: 2007, winner: 'Iraq', host: 'Indonesia & Malaysia & Thailand & Vietnam' , runnerup: 'Saudi Arabia', bronze: 'South Korea', four: 'Japan',pnations: '16 Nations' },
+        { year: 2004, winner: 'Japan', host: 'China' , runnerup: 'China', bronze: 'Iran', four: 'Bahrain',pnations: '16 Nations' },
+        { year: 2000, winner: 'Japan', host: 'Lebanon' , runnerup: 'Saudi Arabia', bronze: 'South Korea', four: 'China',pnations: '12 Nations' },
+        { year: 1996, winner: 'Saudi Arabia', host: 'United Arab Emirates' , runnerup: 'United Arab Emirates', bronze: 'Iran', four: 'Kuwait',pnations: '12 Nations' },
+        { year: 1992, winner: 'Japan', host: 'Japan' , runnerup: 'Saudi Arabia', bronze: 'China', four: 'United Arab Emirates',pnations: '8 Nations' },
+        { year: 1988, winner: 'Saudi Arabia', host: 'Qatar' , runnerup: 'South Korea', bronze: 'Iran', four: 'China',pnations: '10 Nations' },
+        { year: 1984, winner: 'Saudi Arabia', host: 'Singapore' , runnerup: 'China', bronze: 'Kuwait', four: 'Iran',pnations: '10 Nations' },
+        { year: 1980, winner: 'Kuwait', host: 'Kuwait' , runnerup: 'South Korea', bronze: 'Iran', four: 'North Korea',pnations: '10 Nations' },
+        { year: 1976, winner: 'Iran', host: 'Iran' , runnerup: 'Kuwait', bronze: 'China', four: 'Iraq',pnations: '6 Nations' },
+        { year: 1972, winner: 'Iran', host: 'Thailand' , runnerup: 'South Korea', bronze: 'Thailand', four: 'Khmer Republic',pnations: '6 Nations' },
+        { year: 1968, winner: 'Iran', host: 'Iran' , runnerup: 'Burma', bronze: 'Zionists', four: 'China',pnations: '5 Nations' },
+        { year: 1964, winner: 'Zionists', host: 'Palestine' , runnerup: 'India', bronze: 'South Korea', four: 'Hong Kong',pnations: '4 Nations' },
+        { year: 1960, winner: 'South Korea', host: 'South Korea' , runnerup: 'Zionists', bronze: 'China', four: 'South Vietnam',pnations: '4 Nations' },
+        { year: 1956, winner: 'South Korea', host: 'Hong Kong' , runnerup: 'Zionists', bronze: 'Hong Kong', four: 'South Vietnam',pnations: '4 Nations' },
+      ]},
+      america: { name: 'COPA America Cup', 
+                trophy: 'copa.PNG',
+                starting:'Ecuador in 2028',
+                groupsn:'4 GROUPS',
+                teamsn:'4 TEAMS · 16',
+                editionsn:'48 EDITIONS',
+                currentch:'Argentina',
+                mosttitled: 'Argentina - 16 TIMES',
+                differentch: '8 National TEAMS',
+      editions: [
+        { year: 2024, winner: 'Argentina', host: 'United States' , runnerup: 'Colombia', bronze: 'Uruguay', four: 'Canada',pnations: '16 Nations' },
+        { year: 2021, winner: 'Argentina', host: 'Brazil' , runnerup: 'Brazil', bronze: 'Colombia', four: 'Peru',pnations: '10 Nations' },
+        { year: 2019, winner: 'Brazil', host: 'Brazil' , runnerup: 'Peru', bronze: 'Argentina', four: 'Chile',pnations: '12 Nations' },
+        { year: 2016, winner: 'Chile', host: 'United States' , runnerup: 'Argentina', bronze: 'Colombia', four: 'United States',pnations: '16 Nations' },
+        { year: 2015, winner: 'Chile', host: 'Chile' , runnerup: 'Argentina', bronze: 'Peru', four: 'Paraguay',pnations: '12 Nations' },
+        { year: 2011, winner: 'Uruguay', host: 'Argentina' , runnerup: 'Paraguay', bronze: 'Peru', four: 'Venezuela',pnations: '12 Nations' },
+        { year: 2007, winner: 'Brazil', host: 'Venezuela' , runnerup: 'Argentina', bronze: 'Mexico', four: 'Uruguay',pnations: '12 Nations' },
+        { year: 2004, winner: 'Brazil', host: 'Peru' , runnerup: 'Argentina', bronze: 'Uruguay', four: 'Colombia',pnations: '12 Nations' },
+        { year: 2001, winner: 'Colombia', host: 'Colombia' , runnerup: 'Mexico', bronze: 'Honduras', four: 'Uruguay',pnations: '12 Nations' },
+        { year: 1999, winner: 'Brazil', host: 'Paraguay' , runnerup: 'Uruguay', bronze: 'Mexico', four: 'Chile',pnations: '12 Nations' },
+        { year: 1997, winner: 'Brazil', host: 'Bolivia' , runnerup: 'Bolivia', bronze: 'Mexico', four: 'Peru',pnations: '12 Nations' },
+        { year: 1995, winner: 'Uruguay', host: 'Uruguay' , runnerup: 'Brazil', bronze: 'Colombia', four: 'United States',pnations: '12 Nations' },
+        { year: 1993, winner: 'Argentina', host: 'Ecuador' , runnerup: 'Mexico', bronze: 'Colombia', four: 'Ecuador',pnations: '12 Nations' },
+        { year: 1991, winner: 'Argentina', host: 'Chile' , runnerup: 'Brazil', bronze: 'Chile', four: 'Colombia',pnations: '10 Nations' },
+        { year: 1989, winner: 'Brazil', host: 'Brazil' , runnerup: 'Uruguay', bronze: 'Argentina', four: 'Paraguay',pnations: '10 Nations' },
+        { year: 1987, winner: 'Uruguay', host: 'Argentina' , runnerup: 'Chile', bronze: 'Colombia', four: 'Argentina',pnations: '10 Nations' },
+
+        { year: 1983, winner: 'Uruguay', host: 'Home & Away Basis' , runnerup: 'Brazil', bronze: '', four: '',pnations: '10 Nations' },
+        { year: 1979, winner: 'Paraguay', host: 'Home & Away Basis' , runnerup: 'Chile', bronze: '', four: '',pnations: '10 Nations' },
+        { year: 1975, winner: 'Peru', host: 'Home & Away Basis' , runnerup: 'Colombia', bronze: '', four: '',pnations: '10 Nations' },
+
+        { year: 1967, winner: 'Uruguay', host: 'Uruguay' , runnerup: 'Argentina', bronze: 'Chile', four: 'Paraguay',pnations: '6 Nations' },
+        { year: 1963, winner: 'Bolivia', host: 'Bolivia' , runnerup: 'Paraguay', bronze: 'Argentina', four: 'Brazil',pnations: '7 Nations' },
+        { year: 1959, winner: 'Argentina', host: 'Argentina' , runnerup: 'Brazil', bronze: 'Paraguay', four: 'Peru',pnations: '7 Nations' },
+        { year: 1958, winner: 'Uruguay', host: 'Ecuador' , runnerup: 'Argentina', bronze: 'Brazil', four: 'Ecuador',pnations: '5 Nations' },
+        { year: 1957, winner: 'Argentina', host: 'Peru' , runnerup: 'Brazil', bronze: 'Uruguay', four: 'Peru',pnations: '7 Nations' },
+        { year: 1956, winner: 'Uruguay', host: 'Uruguay' , runnerup: 'Chile', bronze: 'Argentina', four: 'Brazil',pnations: '6 Nations' },
+        { year: 1955, winner: 'Argentina', host: 'Chile' , runnerup: 'Chile', bronze: 'Peru', four: 'Uruguay',pnations: '6 Nations' },
+        { year: 1953, winner: 'Paraguay', host: 'Peru' , runnerup: 'Brazil', bronze: 'Uruguay', four: 'Chile',pnations: '7 Nations' },
+        { year: 1949, winner: 'Brazil', host: 'Brazil' , runnerup: 'Paraguay', bronze: 'Peru', four: 'Bolivia',pnations: '8 Nations' },
+        { year: 1947, winner: 'Argentina', host: 'Ecuador' , runnerup: 'Paraguay', bronze: 'Uruguay', four: 'Chile',pnations: '8 Nations' },
+        { year: 1946, winner: 'Argentina', host: 'Argentina' , runnerup: 'Brazil', bronze: 'Paraguay', four: 'Uruguay',pnations: '6 Nations' },
+        { year: 1945, winner: 'Argentina', host: 'Chile' , runnerup: 'Brazil', bronze: 'Chile', four: 'Uruguay',pnations: '7 Nations' },
+        { year: 1942, winner: 'Uruguay', host: 'Uruguay' , runnerup: 'Argentina', bronze: 'Brazil', four: 'Paraguay',pnations: '7 Nations' },
+        { year: 1941, winner: 'Argentina', host: 'Chile' , runnerup: 'Uruguay', bronze: 'Chile', four: 'Peru',pnations: '5 Nations' },
+        { year: 1939, winner: 'Peru', host: 'Peru' , runnerup: 'Uruguay', bronze: 'Paraguay', four: 'Chile',pnations: '5 Nations' },
+        { year: 1937, winner: 'Argentina', host: 'Argentina' , runnerup: 'Brazil', bronze: 'Uruguay', four: 'Paraguay',pnations: '6 Nations' },
+        { year: 1935, winner: 'Uruguay', host: 'Peru' , runnerup: 'Argentina', bronze: 'Peru', four: 'Chile',pnations: '4 Nations' },
+        { year: 1929, winner: 'Argentina', host: 'Argentina' , runnerup: 'Paraguay', bronze: 'Uruguay', four: 'Peru',pnations: '4 Nations' },
+        { year: 1927, winner: 'Argentina', host: 'Peru' , runnerup: 'Uruguay', bronze: 'Peru', four: 'Bolivia',pnations: '4 Nations' },
+        { year: 1926, winner: 'Uruguay', host: 'Chile' , runnerup: 'Argentina', bronze: 'Chile', four: 'Paraguay',pnations: '5 Nations' },
+        { year: 1925, winner: 'Argentina', host: 'Argentina' , runnerup: 'Brazil', bronze: 'Paraguay', four: '',pnations: '3 Nations' },
+        { year: 1924, winner: 'Uruguay', host: 'Uruguay' , runnerup: 'Argentina', bronze: 'Paraguay', four: 'Chile',pnations: '4 Nations' },
+        { year: 1923, winner: 'Uruguay', host: 'Uruguay' , runnerup: 'Argentina', bronze: 'Paraguay', four: 'Brazil',pnations: '4 Nations' },
+        { year: 1922, winner: 'Brazil', host: 'Brazil' , runnerup: 'Paraguay', bronze: 'Uruguay', four: 'Argentina',pnations: '5 Nations' },
+        { year: 1921, winner: 'Argentina', host: 'Argentina' , runnerup: 'Brazil', bronze: 'Uruguay', four: 'Paraguay',pnations: '4 Nations' },
+        { year: 1920, winner: 'Uruguay', host: 'Chile' , runnerup: 'Argentina', bronze: 'Brazil', four: 'Chile',pnations: '4 Nations' },
+        { year: 1919, winner: 'Brazil', host: 'Brazil' , runnerup: 'Uruguay', bronze: 'Argentina', four: 'Chile',pnations: '4 Nations' },
+        { year: 1917, winner: 'Uruguay', host: 'Uruguay' , runnerup: 'Argentina', bronze: 'Brazil', four: 'Chile',pnations: '4 Nations' },
+        { year: 1916, winner: 'Uruguay', host: 'Argentina' , runnerup: 'Argentina', bronze: 'Brazil', four: 'Chile',pnations: '4 Nations' },
+      ]},
+      concacaf: { name: 'CONCACAF Golden Cup',
+                  trophy: 'goldencup.PNG', 
+                  starting:'Canada in 2027',
+                  groupsn:'4 GROUPS',
+                  teamsn:'4 TEAMS · 16',
+                  editionsn:'28 EDITIONS',
+                  currentch:'Mexico',
+                  mosttitled: 'Mexico - 13 TIMES',
+                  differentch: '7 National TEAMS',
+      editions: [
+        { year: 2025, winner: 'Mexico', host: 'United States & Canada' , runnerup: 'United States', bronze: '', four: '',pnations: '16 Nations' },
+        { year: 2023, winner: 'Mexico', host: 'United States & Canada' , runnerup: 'Panama', bronze: '', four: '',pnations: '16 Nations' },
+        { year: 2021, winner: 'United States', host: 'United States' , runnerup: 'Mexico', bronze: '', four: '',pnations: '16 Nations' },
+        { year: 2019, winner: 'Mexico', host: 'United States & Costa Rica & Jamaica' , runnerup: 'United States', bronze: '', four: '',pnations: '16 Nations' },
+        { year: 2017, winner: 'United States', host: 'United States' , runnerup: 'Jamaica', bronze: '', four: '',pnations: '12 Nations' },
+        { year: 2015, winner: 'Mexico', host: 'United States & Canada' , runnerup: 'Jamaica', bronze: 'Panama', four: 'United States',pnations: '12 Nations' },
+        { year: 2013, winner: 'United States', host: 'United States' , runnerup: 'Panama', bronze: '', four: '',pnations: '12 Nations' },
+        { year: 2011, winner: 'Mexico', host: 'United States' , runnerup: 'United States', bronze: '', four: '',pnations: '12 Nations' },
+        { year: 2009, winner: 'Mexico', host: 'United States' , runnerup: 'United States', bronze: '', four: '',pnations: '12 Nations' },
+        { year: 2007, winner: 'United States', host: 'United States' , runnerup: 'Mexico', bronze: '', four: '',pnations: '12 Nations' },
+        { year: 2005, winner: 'United States', host: 'United States' , runnerup: 'Panama', bronze: '', four: '',pnations: '12 Nations' },
+        { year: 2003, winner: 'Mexico', host: 'United States & Mexico' , runnerup: 'Brazil', bronze: 'United States', four: 'Costa Rica',pnations: '12 Nations' },
+        { year: 2002, winner: 'United States', host: 'United States' , runnerup: 'Costa Rica', bronze: 'Canada', four: 'South Korea',pnations: '12 Nations' },
+        { year: 2000, winner: 'Canada', host: 'United States' , runnerup: 'Colombia', bronze: '', four: '',pnations: '12 Nations' },
+        { year: 1998, winner: 'Mexico', host: 'United States' , runnerup: 'United States', bronze: 'Brazil', four: 'Jamaica',pnations: '10 Nations' },
+        { year: 1996, winner: 'Mexico', host: 'United States' , runnerup: 'Brazil', bronze: 'United States', four: 'Guatemala',pnations: '9 Nations' },
+        { year: 1993, winner: 'Mexico', host: 'United States & Mexico' , runnerup: 'United States', bronze: '', four: '',pnations: '8 Nations' },
+        { year: 1991, winner: 'United States', host: 'United States' , runnerup: 'Honduras', bronze: 'Mexico', four: 'Costa Rica',pnations: '8 Nations' },
+
+        { year: 1989, winner: 'Costa Rica', host: 'North America' , runnerup: 'United States', bronze: 'Trindad & Tobago', four: 'Guatemala',pnations: '5 Nations' },
+        { year: 1985, winner: 'Canada', host: 'North America' , runnerup: 'Honduras', bronze: 'Costa Rica', four: 'El Salvador',pnations: '9 Nations' },
+        { year: 1981, winner: 'Honduras', host: 'Honduras' , runnerup: 'El Salvador', bronze: 'Mexico', four: 'Canada',pnations: '6 Nations' },
+        { year: 1977, winner: 'Mexico', host: 'Mexico' , runnerup: 'Haiti', bronze: 'El Salvador', four: 'Canada',pnations: '6 Nations' },
+        { year: 1973, winner: 'Haiti', host: 'Haiti' , runnerup: 'Trindad & Tobago', bronze: 'Mexico', four: 'Honduras',pnations: '6 Nations' },
+        { year: 1971, winner: 'Mexico', host: 'Trindad & Tobago' , runnerup: 'Haiti', bronze: 'Costa Rica', four: 'Cuba',pnations: '6 Nations' },
+        { year: 1969, winner: 'Costa Rica', host: 'Costa Rica' , runnerup: 'Guatemala', bronze: 'Netherlands Antilles', four: 'Mexico',pnations: '6 Nations' },
+        { year: 1967, winner: 'Guatemala', host: 'Honduras' , runnerup: 'Mexico', bronze: 'Honduras', four: 'Trindad & Tobago',pnations: '6 Nations' },
+        { year: 1965, winner: 'Mexico', host: 'Guatemala' , runnerup: 'Guatemala', bronze: 'Costa Rica', four: 'El Salvador',pnations: '6 Nations' },
+        { year: 1963, winner: 'Costa Rica', host: 'El Salvador' , runnerup: 'El Salvador', bronze: 'Netherlands Antilles', four: 'Honduras',pnations: '9 Nations' },
+      ]},
+      conf: { name: 'FIFA Confederations Cup',
+              trophy: 'fifa2.PNG',
+              starting:'Not yet determined',
+              groupsn:'2 GROUPS',
+              teamsn:'4 TEAMS · 8',
+              editionsn:'10 EDITIONS',
+              currentch:'Germany',
+              mosttitled: 'Brazil - 4 TIMES',
+              differentch: '6 National TEAMS',
+      editions: [
+        { year: 2017, winner: 'Germany', host: 'Russia' , runnerup: 'Chile', bronze: 'Portugal', four: 'Mexico',pnations: '8 Nations' },
+        { year: 2013, winner: 'Brazil', host: 'Brazil' , runnerup: 'Spain', bronze: 'Italy', four: 'Uruguay',pnations: '8 Nations' },
+        { year: 2009, winner: 'Brazil', host: 'South Africa' , runnerup: 'United States', bronze: 'Spain', four: 'South Africa',pnations: '8 Nations' },
+        { year: 2005, winner: 'Brazil', host: 'Germany' , runnerup: 'Argentina', bronze: 'Germany', four: 'Mexico',pnations: '8 Nations' },
+        { year: 2003, winner: 'France', host: 'France' , runnerup: 'Cameroon', bronze: 'Turkey', four: 'Colombia',pnations: '8 Nations' },
+        { year: 2001, winner: 'France', host: 'South Korea & Japan' , runnerup: 'Japan', bronze: 'Australia', four: 'Brazil',pnations: '8 Nations' },
+        { year: 1999, winner: 'Mexico', host: 'Mexico' , runnerup: 'Brazil', bronze: 'United States', four: 'Saudi Arabia',pnations: '8 Nations' },
+        { year: 1997, winner: 'Brazil', host: 'Saudi Arabia' , runnerup: 'Australia', bronze: 'Czech Republic', four: 'Uruguay',pnations: '8 Nations' },
+        { year: 1995, winner: 'Denmark', host: 'Saudi Arabia' , runnerup: 'Argentina', bronze: 'Mexico', four: 'Nigeria',pnations: '6 Nations' },
+        { year: 1992, winner: 'Argentina', host: 'Saudi Arabia' , runnerup: 'Saudi Arabia', bronze: 'United States', four: 'Ivory Coast',pnations: '4 Nations' },
+      ]},
+    };
+
+    // ===== قراءة المعطى من الرابط =====
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get('t');
+
+    const tournament = tournamentsData[t] || tournamentsData.worldCup;
+
+    document.getElementById('tournamentName').textContent = tournament.name;
+    document.getElementById('trophy').src = tournament.trophy;
+
+    const tbody = document.getElementById('tournamentTable').querySelector('tbody');
+    tournament.editions.forEach(e => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${e.pnations}</td><td>${e.host}</td><td>${e.year}</td><td>${e.winner}</td><td>${e.runnerup}</td><td>${e.bronze}</td><td>${e.four}</td>`;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('tourstart').textContent = tournament.starting;
+    document.getElementById('groups').textContent = tournament.groupsn;
+    document.getElementById('teams').textContent = tournament.teamsn;
+    document.getElementById('editionsdone').textContent = tournament.editionsn;
+    document.getElementById('current').textContent = tournament.currentch;
+    document.getElementById('mosttitles').textContent = tournament.mosttitled;
+    document.getElementById('different').textContent = tournament.differentch;    
+  </script>
+</body>
+</html>
+<!-- chef-belly -->

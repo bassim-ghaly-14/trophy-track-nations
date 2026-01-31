@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Compare Teams or Tournaments</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <img src="logo1.PNG" alt="" class="logo">
+    </div>
+  </header>
+  <div class="container">
+    <h1>Compare Tournaments</h1>
+  
+<div class="compareselect">
+  <div class="selectors">
+    <label>Select Tournament 1:
+      <select id="tournament1">
+        <option value="worldCup">FIFA World Cup</option>
+        <option value="euro">UEFA</option>
+        <option value="afcon">AFCON</option>
+        <option value="asiancup">AFC</option>
+        <option value="america">COPA</option>
+        <option value="concacaf">CONCACAF</option>
+        <option value="conf">FIFA Confederations</option>
+      </select>
+    </label>
+  </div>
+  <div class="selectors">
+    <label>Select Tournament 2:
+      <select id="tournament2">
+        <option value="worldCup">FIFA World Cup</option>
+        <option value="euro">UEFA</option>
+        <option value="afcon">AFCON</option>
+        <option value="asiancup">AFC</option>
+        <option value="america">COPA</option>
+        <option value="concacaf">CONCACAF</option>
+        <option value="conf">FIFA Confederations</option>
+      </select>
+    </label>
+  </div>
+</div>
+
+    <div class="buttonstour">
+      <button onclick="compare()">View Results</button>
+      <button onclick="window.location.href='index.html'">Back to Home</button>
+    </div>
+
+
+    <table id="compareTable">
+      <thead>
+        <tr><th>Year</th><th>Tournament 1</th><th>Tournament 2</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+  </div>
+  <!-- FOOTER -->
+<footer class="sudden-death">&copy; 2026 <span>TROPHY-TRACK</span> All Rights Reserved.</footer>
+
+  <script>
+    const tournamentsData = {
+      worldCup: { editions: [
+        { year: 2022, winner: 'Argentina' },
+        { year: 2018, winner: 'France' },
+        { year: 2014, winner: 'Germany' },
+        { year: 2010, winner: 'Spain' },
+        { year: 2006, winner: 'Italy' },
+        { year: 2002, winner: 'Brazil' },
+        { year: 1998, winner: 'France' },
+        { year: 1994, winner: 'Brazil' },
+        { year: 1990, winner: 'Germany' },
+        { year: 1986, winner: 'Argentina' },
+        { year: 1982, winner: 'Italy' },
+        { year: 1978, winner: 'Argentina' },
+        { year: 1974, winner: 'Germany' },
+        { year: 1970, winner: 'Brazil' },
+        { year: 1966, winner: 'England' },
+        { year: 1962, winner: 'Brazil' },
+        { year: 1958, winner: 'Brazil' },
+        { year: 1954, winner: 'Germany' },
+        { year: 1950, winner: 'Uruguay' },
+        { year: 1938, winner: 'Italy' },
+        { year: 1934, winner: 'Italy' },
+        { year: 1930, winner: 'Uruguay' },
+      ] },
+      euro: { editions: [
+        { year: 2024, winner: 'Spain' },
+        { year: 2020, winner: 'Italy' },
+        { year: 2016, winner: 'Portugal' },
+        { year: 2012, winner: 'Spain' },
+        { year: 2008, winner: 'Spain' },
+        { year: 2004, winner: 'Greece' },
+        { year: 2000, winner: 'France' },
+        { year: 1996, winner: 'Germany' },
+        { year: 1992, winner: 'Denmark' },
+        { year: 1988, winner: 'Netherlands' },
+        { year: 1984, winner: 'France' },
+        { year: 1980, winner: 'Germany' },
+        { year: 1976, winner: 'Czech & Slovakia' },
+        { year: 1972, winner: 'Germany' },
+        { year: 1968, winner: 'Italy' },
+        { year: 1964, winner: 'Spain' },
+        { year: 1960, winner: 'Soviet Union' },
+        ] },
+      afcon: { editions: [
+        { year: 2025, winner: 'Senegal' },
+        { year: 2023, winner: 'Ivory Coast' },
+        { year: 2021, winner: 'Senegal' },
+        { year: 2019, winner: 'Algeria' },
+        { year: 2017, winner: 'Cameroon' },
+        { year: 2015, winner: 'Ivory Coast' },
+        { year: 2013, winner: 'Nigeria' },
+        { year: 2012, winner: 'Zambia' },
+        { year: 2010, winner: 'Egypt' },
+        { year: 2008, winner: 'Egypt' },
+        { year: 2006, winner: 'Egypt' },
+        { year: 2004, winner: 'Tunisia' },
+        { year: 2002, winner: 'Cameroon' },
+        { year: 2000, winner: 'Cameroon' },
+        { year: 1998, winner: 'Egypt' },
+        { year: 1996, winner: 'South Africa' },
+        { year: 1994, winner: 'Nigeria' },
+        { year: 1992, winner: 'Ivory Coast' },
+        { year: 1990, winner: 'Algeria' },
+        { year: 1988, winner: 'Cameroon' },
+        { year: 1986, winner: 'Egypt' },
+        { year: 1984, winner: 'Cameroon' },
+        { year: 1982, winner: 'Ghana' },
+        { year: 1980, winner: 'Nigeria' },
+        { year: 1978, winner: 'Ghana' },
+        { year: 1976, winner: 'Morocco' },
+        { year: 1974, winner: 'DR Congo' },
+        { year: 1972, winner: 'Congo Republic' },
+        { year: 1970, winner: 'Sudan' },
+        { year: 1968, winner: 'DR Congo' },
+        { year: 1965, winner: 'Ghana' },
+        { year: 1963, winner: 'Ghana' },
+        { year: 1962, winner: 'Ethiopia' },
+        { year: 1959, winner: 'Egypt' },
+        { year: 1957, winner: 'Egypt' },
+      ] },
+      asiancup: { editions: [
+        { year: 2023, winner: 'Qatar' },
+        { year: 2019, winner: 'Qatar' },
+        { year: 2015, winner: 'Australia' },
+        { year: 2011, winner: 'Japan' },
+        { year: 2007, winner: 'Iraq' },
+        { year: 2004, winner: 'Japan' },
+        { year: 2000, winner: 'Japan' },
+        { year: 1996, winner: 'Saudi Arabia' },
+        { year: 1992, winner: 'Japan' },
+        { year: 1988, winner: 'Saudi Arabia' },
+        { year: 1984, winner: 'Saudi Arabia' },
+        { year: 1980, winner: 'Kuwait' },
+        { year: 1976, winner: 'Iran' },
+        { year: 1972, winner: 'Iran' },
+        { year: 1968, winner: 'Iran' },
+        { year: 1964, winner: 'Zionists' },
+        { year: 1960, winner: 'South Korea' },
+        { year: 1956, winner: 'South Korea' },
+      ] },
+      america: { editions: [
+        { year: 2024, winner: 'Argentina' },
+        { year: 2021, winner: 'Argentina' },
+        { year: 2019, winner: 'Brazil' },
+        { year: 2016, winner: 'Chile' },
+        { year: 2015, winner: 'Chile' },
+        { year: 2011, winner: 'Uruguay' },
+        { year: 2007, winner: 'Brazil' },
+        { year: 2004, winner: 'Brazil' },
+        { year: 2001, winner: 'Colombia' },
+        { year: 1999, winner: 'Brazil' },
+        { year: 1997, winner: 'Brazil' },
+        { year: 1995, winner: 'Uruguay' },
+        { year: 1993, winner: 'Argentina' },
+        { year: 1991, winner: 'Argentina' },
+        { year: 1989, winner: 'Brazil' },
+        { year: 1987, winner: 'Uruguay' },
+        { year: 1983, winner: 'Uruguay' },
+        { year: 1979, winner: 'Paraguay' },
+        { year: 1975, winner: 'Peru' },
+        { year: 1967, winner: 'Uruguay' },
+        { year: 1963, winner: 'Bolivia' },
+        { year: 1959, winner: 'Argentina' },
+        { year: 1958, winner: 'Uruguay' },
+        { year: 1957, winner: 'Argentina' },
+        { year: 1956, winner: 'Uruguay' },
+        { year: 1955, winner: 'Argentina' },
+        { year: 1953, winner: 'Paraguay' },
+        { year: 1949, winner: 'Brazil' },
+        { year: 1947, winner: 'Argentina' },
+        { year: 1946, winner: 'Argentina' },
+        { year: 1945, winner: 'Argentina' },
+        { year: 1942, winner: 'Uruguay' },
+        { year: 1941, winner: 'Argentina' },
+        { year: 1939, winner: 'Peru' },
+        { year: 1937, winner: 'Argentina' },
+        { year: 1935, winner: 'Uruguay' },
+        { year: 1929, winner: 'Argentina' },
+        { year: 1927, winner: 'Argentina' },
+        { year: 1926, winner: 'Uruguay' },
+        { year: 1925, winner: 'Argentina' },
+        { year: 1924, winner: 'Uruguay' },
+        { year: 1923, winner: 'Uruguay' },
+        { year: 1922, winner: 'Brazil' },
+        { year: 1921, winner: 'Argentina' },
+        { year: 1920, winner: 'Uruguay' },
+        { year: 1919, winner: 'Brazil' },
+        { year: 1917, winner: 'Uruguay' },
+        { year: 1916, winner: 'Uruguay' },
+      ] },
+      concacaf: { editions: [
+        { year: 2025, winner: 'Mexico' },
+        { year: 2023, winner: 'Mexico' },
+        { year: 2021, winner: 'United States' },
+        { year: 2019, winner: 'Mexico' },
+        { year: 2017, winner: 'United States' },
+        { year: 2015, winner: 'Mexico' },
+        { year: 2013, winner: 'United States' },
+        { year: 2011, winner: 'Mexico' },
+        { year: 2009, winner: 'Mexico' },
+        { year: 2007, winner: 'United States' },
+        { year: 2005, winner: 'United States' },
+        { year: 2003, winner: 'Mexico' },
+        { year: 2002, winner: 'United States' },
+        { year: 2000, winner: 'Canada' },
+        { year: 1998, winner: 'Mexico' },
+        { year: 1996, winner: 'Mexico' },
+        { year: 1993, winner: 'Mexico' },
+        { year: 1991, winner: 'United States' },
+        { year: 1989, winner: 'Costa Rica' },
+        { year: 1985, winner: 'Canada' },
+        { year: 1981, winner: 'Honduras' },
+        { year: 1977, winner: 'Mexico' },
+        { year: 1973, winner: 'Haiti' },
+        { year: 1971, winner: 'Mexico' },
+        { year: 1969, winner: 'Costa Rica' },
+        { year: 1967, winner: 'Guatemala' },
+        { year: 1965, winner: 'Mexico' },
+        { year: 1963, winner: 'Costa Rica' },
+      ] },
+      conf: { editions: [
+        { year: 2017, winner: 'Germany' },
+        { year: 2013, winner: 'Brazil' },
+        { year: 2009, winner: 'Brazil' },
+        { year: 2005, winner: 'Brazil' },
+        { year: 2003, winner: 'France' },
+        { year: 2001, winner: 'France' },
+        { year: 1999, winner: 'Mexico' },
+        { year: 1997, winner: 'Brazil' },
+        { year: 1995, winner: 'Denmark' },
+        { year: 1992, winner: 'Argentina' },
+      ] },
+    };
+
+    function compare() {
+      const t1 = document.getElementById('tournament1').value;
+      const t2 = document.getElementById('tournament2').value;
+
+      const tbody = document.getElementById('compareTable').querySelector('tbody');
+      tbody.innerHTML = '';
+
+      // نجمع كل السنوات
+      const years = Array.from(new Set([
+        ...tournamentsData[t1].editions.map(e => e.year),
+        ...tournamentsData[t2].editions.map(e => e.year)
+      ])).sort((a,b) => b-a);
+
+      years.forEach(year => {
+        const e1 = tournamentsData[t1].editions.find(e=>e.year===year);
+        const e2 = tournamentsData[t2].editions.find(e=>e.year===year);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${year}</td><td>${e1? e1.winner : '-'}</td><td>${e2? e2.winner : '-'}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+  </script>
+</body>
+</html>
+<!-- chef-belly -->
