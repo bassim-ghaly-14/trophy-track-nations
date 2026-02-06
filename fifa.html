@@ -196,6 +196,102 @@
                 gap: 10px;
             }
 }
+/* ================= MATCHES SECTION ================= */
+
+.matches-section {
+    margin-top: 80px;
+}
+
+.matches-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.matches-filters select,
+.matches-filters input {
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    min-width: 220px;
+}
+
+.matches-filters select:focus,
+.matches-filters input:focus {
+    border-color: var(--primary-neon);
+}
+
+/* Matches Grid */
+.matches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Match Card */
+.match-card {
+    background: linear-gradient(180deg, #162033, #101826);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 18px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.match-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--secondary-neon);
+}
+
+/* Header */
+.match-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.match-number {
+    color: var(--primary-neon);
+    font-weight: bold;
+}
+
+/* Teams */
+.match-teams {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.match-teams span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Info */
+.match-info {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    display: grid;
+    gap: 6px;
+}
+
+.match-stage {
+    color: var(--secondary-neon);
+    font-weight: 600;
+}
+.zero{
+    margin: 0px !important;
+}
 
     </style>
 </head>
@@ -215,7 +311,33 @@
 </header>
 
 <div class="container">
-    
+    <section class="matches-section">
+    <h2>All Matches & Fixtures</h2>
+
+    <!-- Filters -->
+    <div class="matches-filters">
+        <select id="stageFilter">
+            <option value="all">All Stages</option>
+            <option value="Group Stage">Group Stage</option>
+            <option value="Round of 32">Round of 32</option>
+            <option value="Round of 16">Round of 16</option>
+            <option value="Quarter Final">Quarter Final</option>
+            <option value="Semi Final">Semi Final</option>
+            <option value="Bronze Medal">Bronze Medal</option>
+            <option value="Final">Final</option>
+        </select>
+
+        <input 
+            type="text" 
+            id="teamFilter" 
+            placeholder="Filter by team name..."
+        />
+    </div>
+
+    <!-- Matches Grid -->
+    <div class="matches-grid" id="matchesContainer"></div>
+    </section>
+
     <h2>Groups Phase</h2>
     <div class="groups-grid" id="groups-container">
         </div>
@@ -339,14 +461,14 @@
 <script>
     // 1. Data Structure based on your Image 1
     const worldCupData = [
-        { group: "A", teams: [{name: "Mexico", code: "mx"}, {name: "South Africa", code: "za"}, {name: "Korea Republic", code: "kr"}, {name: "DEN/MKD/CZE/IRL", code: "un"}] },
+        { group: "A", teams: [{name: "Mexico", code: "mx"}, {name: "South Africa", code: "za"}, {name: "South Korea", code: "kr"}, {name: "DEN/MKD/CZE/IRL", code: "un"}] },
         { group: "B", teams: [{name: "Canada", code: "ca"}, {name: "ITA/NIR/WAL/BIH", code: "un"}, {name: "Qatar", code: "qa"}, {name: "Switzerland", code: "ch"}] },
         { group: "C", teams: [{name: "Brazil", code: "br"}, {name: "Morocco", code: "ma"}, {name: "Haiti", code: "ht"}, {name: "Scotland", code: "gb-sct"}] },
         { group: "D", teams: [{name: "USA", code: "us"}, {name: "Paraguay", code: "py"}, {name: "Australia", code: "au"}, {name: "TUR/ROU/SVK/KOS", code: "un"}] },
-        { group: "E", teams: [{name: "Germany", code: "de"}, {name: "Curaçao", code: "cw"}, {name: "Côte D'Ivoire", code: "ci"}, {name: "Ecuador", code: "ec"}] },
+        { group: "E", teams: [{name: "Germany", code: "de"}, {name: "Curaçao", code: "cw"}, {name: "Côte d'Ivoire", code: "ci"}, {name: "Ecuador", code: "ec"}] },
         { group: "F", teams: [{name: "Netherlands", code: "nl"}, {name: "Japan", code: "jp"}, {name: "UKR/SWE/POL/ALB", code: "un"}, {name: "Tunisia", code: "tn"}] },
         { group: "G", teams: [{name: "Belgium", code: "be"}, {name: "Egypt", code: "eg"}, {name: "Iran", code: "ir"}, {name: "New Zealand", code: "nz"}] },
-        { group: "H", teams: [{name: "Spain", code: "es"}, {name: "Cabe Verde", code: "cv"}, {name: "Saudi Arabia", code: "sa"}, {name: "Uruguay", code: "uy"}] },
+        { group: "H", teams: [{name: "Spain", code: "es"}, {name: "Cape Verde", code: "cv"}, {name: "Saudi Arabia", code: "sa"}, {name: "Uruguay", code: "uy"}] },
         { group: "I", teams: [{name: "France", code: "fr"}, {name: "Senegal", code: "sn"}, {name: "BOL/SUR/IRQ", code: "un"}, {name: "Norway", code: "no"}] },
         { group: "J", teams: [{name: "Argentina", code: "ar"}, {name: "Algeria", code: "dz"}, {name: "Austria", code: "at"}, {name: "Jordan", code: "jo"}] },
         { group: "K", teams: [{name: "Portugal", code: "pt"}, {name: "NCL/JAM/COD", code: "un"}, {name: "Uzbekistan", code: "uz"}, {name: "Colombia", code: "co"}] },
@@ -389,6 +511,1437 @@
     };
     setInterval(countdown, 1000);
     countdown();
+
+/* ================= MATCHES DATA (MODEL) ================= */
+
+const matchesData = [
+// Round One
+    {
+        id: 1,
+        group: "Group A",
+        stage: "Group Stage",
+        team1: "Mexico",
+        team1code: "mx",
+        team2: "South Africa",
+        team2code: "za",
+        stadium: "Mexico City Stadium",
+        city: "Mexico City",
+        date: "2026-06-11",
+        time: "22:00"
+    },
+    {
+        id: 2,
+        group: "Group A",
+        stage: "Group Stage",
+        team1: "South Korea",
+        team1code: "kr",
+        team2: "DEN/MKD/CZE/IRL",
+        team2code: "un",
+        stadium: "Guadalajara Stadium",
+        city: "Guadalajara",
+        date: "2026-06-12",
+        time: "05:00"
+    },
+    {
+        id: 3,
+        group: "Group B",
+        stage: "Group Stage",
+        team1: "Canada",
+        team1code: "ca",
+        team2: "ITA/NIR/WAL/BIH",
+        team2code: "un",
+        stadium: "Toronto Stadium",
+        city: "Toronto",
+        date: "2026-06-12",
+        time: "22:00"
+    },
+    {
+        id: 4,
+        group: "Group D",
+        stage: "Group Stage",
+        team1: "USA",
+        team1code: "us",
+        team2: "Paraguay",
+        team2code: "py",
+        stadium: "Los Angeles Stadium",
+        city: "Los Angeles",
+        date: "2026-06-13",
+        time: "04:00"
+    },
+    {
+        id: 5,
+        group: "Group B",
+        stage: "Group Stage",
+        team1: "Qatar",
+        team1code: "qa",
+        team2: "Switzerland",
+        team2code: "ch",
+        stadium: "San Francisco Bay Area Stadium",
+        city: "San Francisco",
+        date: "2026-06-13",
+        time: "22:00"
+    },
+    {
+        id: 6,
+        group: "Group C",
+        stage: "Group Stage",
+        team1: "Brazil",
+        team1code: "br",
+        team2: "Morocco",
+        team2code: "ma",
+        stadium: "NY/NJ Stadium",
+        city: "New York",
+        date: "2026-06-14",
+        time: "01:00"
+    },
+    {
+        id: 7,
+        group: "Group C",
+        stage: "Group Stage",
+        team1: "Haiti",
+        team1code: "ht",
+        team2: "Scotland",
+        team2code: "gb-sct",
+        stadium: "Boston Stadium",
+        city: "Boston",
+        date: "2026-06-14",
+        time: "04:00"
+    },
+    {
+        id: 8,
+        group: "Group D",
+        stage: "Group Stage",
+        team1: "Australia",
+        team1code: "au",
+        team2: "TUR/ROU/SVK/KOS",
+        team2code: "un",
+        stadium: "BC Place Stadium",
+        city: "Vancouver",
+        date: "2026-06-14",
+        time: "07:00"
+    },
+    {
+        id: 9,
+        group: "Group E",
+        stage: "Group Stage",
+        team1: "Germany",
+        team1code: "de",
+        team2: "Curaçao",
+        team2code: "cw",
+        stadium: "Houston Stadium",
+        city: "Houston",
+        date: "2026-06-14",
+        time: "20:00"
+    },
+    {
+        id: 10,
+        group: "Group F",
+        stage: "Group Stage",
+        team1: "Netherlands",
+        team1code: "nl",
+        team2: "Japan",
+        team2code: "jp",
+        stadium: "Dallas Stadium",
+        city: "Dallas",
+        date: "2026-06-14",
+        time: "23:00"
+    },
+    {
+        id: 11,
+        group: "Group E",
+        stage: "Group Stage",
+        team1: "Côte d'Ivoire",
+        team1code: "ci",
+        team2: "Ecuador",
+        team2code: "ec",
+        stadium: "Philadelphia Stadium",
+        city: "Philadelphia",
+        date: "2026-06-15",
+        time: "02:00"
+    },
+    {
+        id: 12,
+        group: "Group F",
+        stage: "Group Stage",
+        team1: "UKR/SWE/POL/ALB",
+        team1code: "un",
+        team2: "Tunisia",
+        team2code: "tn",
+        stadium: "Monterrey Stadium",
+        city: "Monterrey",
+        date: "2026-06-15",
+        time: "05:00"
+    },
+    {
+        id: 13,
+        group: "Group H",
+        stage: "Group Stage",
+        team1: "Spain",
+        team1code: "es",
+        team2: "Cape Verde",
+        team2code: "cv",
+        stadium: "Atlante Stadium",
+        city: "Atlante",
+        date: "2026-06-15",
+        time: "19:00"
+    },
+    {
+        id: 14,
+        group: "Group G",
+        stage: "Group Stage",
+        team1: "Belgium",
+        team1code: "be",
+        team2: "Egypt",
+        team2code: "eg",
+        stadium: "Seattle Stadium",
+        city: "Seattle",
+        date: "2026-06-15",
+        time: "22:00"
+    },
+    {
+        id: 15,
+        group: "Group H",
+        stage: "Group Stage",
+        team1: "Saudi Arabia",
+        team1code: "sa",
+        team2: "Uruguay",
+        team2code: "uy",
+        stadium: "Miami Stadium",
+        city: "Miami",
+        date: "2026-06-16",
+        time: "01:00"
+    },
+    {
+        id: 16,
+        group: "Group G",
+        stage: "Group Stage",
+        team1: "Iran",
+        team1code: "ir",
+        team2: "New Zealand",
+        team2code: "nz",
+        stadium: "Los Angeles Stadium",
+        city: "Los Angeles",
+        date: "2026-06-16",
+        time: "04:00"
+    },
+    {
+        id: 17,
+        group: "Group I",
+        stage: "Group Stage",
+        team1: "France",
+        team1code: "fr",
+        team2: "Senegal",
+        team2code: "sn",
+        stadium: "NY/NJ Stadium",
+        city: "New York",
+        date: "2026-06-16",
+        time: "22:00"
+    },
+    {
+        id: 18,
+        group: "Group I",
+        stage: "Group Stage",
+        team1: "BOL/SUR/IRQ",
+        team1code: "un",
+        team2: "Norway",
+        team2code: "no",
+        stadium: "Boston Stadium",
+        city: "Boston",
+        date: "2026-06-17",
+        time: "01:00"
+    },
+    {
+        id: 19,
+        group: "Group J",
+        stage: "Group Stage",
+        team1: "Argentina",
+        team1code: "ar",
+        team2: "Algeria",
+        team2code: "dz",
+        stadium: "Kansas City Stadium",
+        city: "Kansas City",
+        date: "2026-06-17",
+        time: "04:00"
+    },
+    {
+        id: 20,
+        group: "Group J",
+        stage: "Group Stage",
+        team1: "Austria",
+        team1code: "at",
+        team2: "Jordan",
+        team2code: "jo",
+        stadium: "San Francisco Bay Area Stadium",
+        city: "San Francisco",
+        date: "2026-06-17",
+        time: "07:00"
+    },
+    {
+        id: 21,
+        group: "Group K",
+        stage: "Group Stage",
+        team1: "Portugal",
+        team1code: "pt",
+        team2: "NCL/JAM/COD",
+        team2code: "un",
+        stadium: "Houston Stadium",
+        city: "Houston",
+        date: "2026-06-17",
+        time: "20:00"
+    },
+    {
+        id: 22,
+        group: "Group L",
+        stage: "Group Stage",
+        team1: "England",
+        team1code: "gb-eng",
+        team2: "Croatia",
+        team2code: "hr",
+        stadium: "Dallas Stadium",
+        city: "Dallas",
+        date: "2026-06-17",
+        time: "23:00"
+    },
+    {
+        id: 23,
+        group: "Group L",
+        stage: "Group Stage",
+        team1: "Ghana",
+        team1code: "gh",
+        team2: "Panama",
+        team2code: "pa",
+        stadium: "Toronto Stadium",
+        city: "Toronto",
+        date: "2026-06-18",
+        time: "02:00"
+    },
+    {
+        id: 24,
+        group: "Group K",
+        stage: "Group Stage",
+        team1: "Uzbekistan",
+        team1code: "uz",
+        team2: "Colombia",
+        team2code: "co",
+        stadium: "Mexico City Stadium",
+        city: "Mexico City",
+        date: "2026-06-18",
+        time: "05:00"
+    },
+// Round Two
+    {
+        id: 25,
+        group: "Group A",
+        stage: "Group Stage",
+        team1: "DEN/MKD/CZE/IRL",
+        team1code: "un",
+        team2: "South Africa",
+        team2code: "za",
+        stadium: "Atlante Stadium",
+        city: "Atlante",
+        date: "2026-06-18",
+        time: "19:00"
+    },
+    {
+        id: 26,
+        group: "Group B",
+        stage: "Group Stage",
+        team1: "Switzerland",
+        team1code: "ch",
+        team2: "ITA/NIR/WAL/BIH",
+        team2code: "un",
+        stadium: "Los Angeles Stadium",
+        city: "Los Angeles",
+        date: "2026-06-18",
+        time: "22:00"
+    },
+    {
+        id: 27,
+        group: "Group B",
+        stage: "Group Stage",
+        team1: "Canada",
+        team1code: "ca",
+        team2: "Qatar",
+        team2code: "qa",
+        stadium: "BC Place Stadium",
+        city: "Vancouver",
+        date: "2026-06-19",
+        time: "01:00"
+    },
+    {
+        id: 28,
+        group: "Group A",
+        stage: "Group Stage",
+        team1: "Mexico",
+        team1code: "mx",
+        team2: "South Korea",
+        team2code: "kr",
+        stadium: "Guadalajara Stadium",
+        city: "Guadalajara",
+        date: "2026-06-19",
+        time: "04:00"
+    },
+    {
+        id: 29,
+        group: "Group D",
+        stage: "Group Stage",
+        team1: "USA",
+        team1code: "us",
+        team2: "Australia",
+        team2code: "au",
+        stadium: "Seattle Stadium",
+        city: "Seattle",
+        date: "2026-06-19",
+        time: "22:00"
+    },
+    {
+        id: 30,
+        group: "Group C",
+        stage: "Group Stage",
+        team1: "Scotland",
+        team1code: "gb-sct",
+        team2: "Morocco",
+        team2code: "ma",
+        stadium: "Boston Stadium",
+        city: "Boston",
+        date: "2026-06-20",
+        time: "01:00"
+    },
+    {
+        id: 31,
+        group: "Group C",
+        stage: "Group Stage",
+        team1: "Brazil",
+        team1code: "br",
+        team2: "Haiti",
+        team2code: "ht",
+        stadium: "Philadelphia Stadium",
+        city: "Philadelphia",
+        date: "2026-06-20",
+        time: "04:00"
+    },
+    {
+        id: 32,
+        group: "Group D",
+        stage: "Group Stage",
+        team1: "TUR/ROU/SVK/KOS",
+        team1code: "un",
+        team2: "Paraguay",
+        team2code: "py",
+        stadium: "San Francisco Bay Area Stadium",
+        city: "San Francisco",
+        date: "2026-06-20",
+        time: "07:00"
+    },
+    {
+        id: 33,
+        group: "Group F",
+        stage: "Group Stage",
+        team1: "Netherlands",
+        team1code: "nl",
+        team2: "UKR/SWE/POL/ALB",
+        team2code: "un",
+        stadium: "Houston Stadium",
+        city: "Houston",
+        date: "2026-06-20",
+        time: "20:00"
+    },
+    {
+        id: 34,
+        group: "Group E",
+        stage: "Group Stage",
+        team1: "Germany",
+        team1code: "de",
+        team2: "Côte d'Ivoire",
+        team2code: "ci",
+        stadium: "Toronto Stadium",
+        city: "Toronto",
+        date: "2026-06-20",
+        time: "23:00"
+    },
+    {
+        id: 35,
+        group: "Group E",
+        stage: "Group Stage",
+        team1: "Ecuador",
+        team1code: "ec",
+        team2: "Curaçao",
+        team2code: "cw",
+        stadium: "Kansas City Stadium",
+        city: "Kansas City",
+        date: "2026-06-21",
+        time: "03:00"
+    },
+    {
+        id: 36,
+        group: "Group F",
+        stage: "Group Stage",
+        team1: "Tunisia",
+        team1code: "tn",
+        team2: "Japan",
+        team2code: "jp",
+        stadium: "Monterrey Stadium",
+        city: "Monterrey",
+        date: "2026-06-21",
+        time: "07:00"
+    },
+    {
+        id: 37,
+        group: "Group H",
+        stage: "Group Stage",
+        team1: "Spain",
+        team1code: "es",
+        team2: "Saudi Arabia",
+        team2code: "sa",
+        stadium: "Atlante Stadium",
+        city: "Atlante",
+        date: "2026-06-21",
+        time: "19:00"
+    },
+    {
+        id: 38,
+        group: "Group G",
+        stage: "Group Stage",
+        team1: "Belgium",
+        team1code: "be",
+        team2: "Iran",
+        team2code: "ir",
+        stadium: "Los Angeles Stadium",
+        city: "Los Angeles",
+        date: "2026-06-21",
+        time: "22:00"
+    },
+    {
+        id: 39,
+        group: "Group H",
+        stage: "Group Stage",
+        team1: "Uruguay",
+        team1code: "uy",
+        team2: "Cape Verde",
+        team2code: "cv",
+        stadium: "Miami Stadium",
+        city: "Miami",
+        date: "2026-06-22",
+        time: "01:00"
+    },
+    {
+        id: 40,
+        group: "Group G",
+        stage: "Group Stage",
+        team1: "New Zealand",
+        team1code: "nz",
+        team2: "Egypt",
+        team2code: "eg",
+        stadium: "BC Place Stadium",
+        city: "Vancouver",
+        date: "2026-06-22",
+        time: "04:00"
+    },
+    {
+        id: 41,
+        group: "Group J",
+        stage: "Group Stage",
+        team1: "Argentina",
+        team1code: "ar",
+        team2: "Austria",
+        team2code: "at",
+        stadium: "Dallas Stadium",
+        city: "Dallas",
+        date: "2026-06-22",
+        time: "20:00"
+    },
+    {
+        id: 42,
+        group: "Group I",
+        stage: "Group Stage",
+        team1: "France",
+        team1code: "fr",
+        team2: "BOL/SUR/IRQ",
+        team2code: "un",
+        stadium: "Philadelphia Stadium",
+        city: "Philadelphia",
+        date: "2026-06-23",
+        time: "00:00"
+    },
+    {
+        id: 43,
+        group: "Group I",
+        stage: "Group Stage",
+        team1: "Norway",
+        team1code: "no",
+        team2: "Senegal",
+        team2code: "sn",
+        stadium: "NY/NJ Stadium",
+        city: "New York",
+        date: "2026-06-23",
+        time: "03:00"
+    },
+    {
+        id: 44,
+        group: "Group J",
+        stage: "Group Stage",
+        team1: "Jordan",
+        team1code: "jo",
+        team2: "Algeria",
+        team2code: "dz",
+        stadium: "San Francisco Bay Area Stadium",
+        city: "San Francisco",
+        date: "2026-06-23",
+        time: "06:00"
+    },
+    {
+        id: 45,
+        group: "Group K",
+        stage: "Group Stage",
+        team1: "Portugal",
+        team1code: "pt",
+        team2: "Uzbekistan",
+        team2code: "uz",
+        stadium: "Houston Stadium",
+        city: "Houston",
+        date: "2026-06-23",
+        time: "20:00"
+    },
+    {
+        id: 46,
+        group: "Group L",
+        stage: "Group Stage",
+        team1: "England",
+        team1code: "gb-eng",
+        team2: "Ghana",
+        team2code: "gh",
+        stadium: "Boston Stadium",
+        city: "Boston",
+        date: "2026-06-23",
+        time: "23:00"
+    },
+    {
+        id: 47,
+        group: "Group L",
+        stage: "Group Stage",
+        team1: "Panama",
+        team1code: "pa",
+        team2: "Croatia",
+        team2code: "hr",
+        stadium: "Toronto Stadium",
+        city: "Toronto",
+        date: "2026-06-24",
+        time: "02:00"
+    },
+    {
+        id: 48,
+        group: "Group K",
+        stage: "Group Stage",
+        team1: "Colombia",
+        team1code: "co",
+        team2: "NCL/JAM/COD",
+        team2code: "un",
+        stadium: "Guadalajara Stadium",
+        city: "Guadalajara",
+        date: "2026-06-24",
+        time: "05:00"
+    },
+// Round Three
+    {
+        id: 49,
+        group: "Group B",
+        stage: "Group Stage",
+        team1: "Switzerland",
+        team1code: "ch",
+        team2: "Canada",
+        team2code: "ca",
+        stadium: "BC Place Stadium",
+        city: "Vancouver",
+        date: "2026-06-24",
+        time: "22:00"
+    },
+    {
+        id: 50,
+        group: "Group B",
+        stage: "Group Stage",
+        team1: "ITA/NIR/WAL/BIH",
+        team1code: "un",
+        team2: "Qatar",
+        team2code: "qa",
+        stadium: "Seattle Stadium",
+        city: "Seattle",
+        date: "2026-06-24",
+        time: "22:00"
+    },
+    {
+        id: 51,
+        group: "Group C",
+        stage: "Group Stage",
+        team1: "Scotland",
+        team1code: "gb-sct",
+        team2: "Brazil",
+        team2code: "br",
+        stadium: "Miami Stadium",
+        city: "Miami",
+        date: "2026-06-25",
+        time: "01:00"
+    },
+    {
+        id: 52,
+        group: "Group C",
+        stage: "Group Stage",
+        team1: "Morocco",
+        team1code: "ma",
+        team2: "Haiti",
+        team2code: "ht",
+        stadium: "Atlante Stadium",
+        city: "Atlante",
+        date: "2026-06-25",
+        time: "01:00"
+    },
+    {
+        id: 53,
+        group: "Group A",
+        stage: "Group Stage",
+        team1: "DEN/MKD/CZE/IRL",
+        team1code: "un",
+        team2: "Mexico",
+        team2code: "mx",
+        stadium: "Mexico City Stadium",
+        city: "Mexico City",
+        date: "2026-06-25",
+        time: "04:00"
+    },
+    {
+        id: 54,
+        group: "Group A",
+        stage: "Group Stage",
+        team1: "South Africa",
+        team1code: "za",
+        team2: "South Korea",
+        team2code: "kr",
+        stadium: "Monterrey Stadium",
+        city: "Monterrey",
+        date: "2026-06-25",
+        time: "04:00"
+    },
+    {
+        id: 55,
+        group: "Group E",
+        stage: "Group Stage",
+        team1: "Curaçao",
+        team1code: "cw",
+        team2: "Côte d'Ivoire",
+        team2code: "ci",
+        stadium: "Philadelphia Stadium",
+        city: "Philadelphia",
+        date: "2026-06-25",
+        time: "23:00"
+    },
+    {
+        id: 56,
+        group: "Group E",
+        stage: "Group Stage",
+        team1: "Ecuador",
+        team1code: "ec",
+        team2: "Germany",
+        team2code: "de",
+        stadium: "NY/NJ Stadium",
+        city: "New York",
+        date: "2026-06-25",
+        time: "23:00"
+    },
+    {
+        id: 57,
+        group: "Group F",
+        stage: "Group Stage",
+        team1: "Japan",
+        team1code: "jp",
+        team2: "UKR/SWE/POL/ALB",
+        team2code: "un",
+        stadium: "Dallas Stadium",
+        city: "Dallas",
+        date: "2026-06-26",
+        time: "02:00"
+    },
+    {
+        id: 58,
+        group: "Group F",
+        stage: "Group Stage",
+        team1: "Tunisia",
+        team1code: "tn",
+        team2: "Netherlands",
+        team2code: "nl",
+        stadium: "Kansas City Stadium",
+        city: "Kansas City",
+        date: "2026-06-26",
+        time: "02:00"
+    },
+    {
+        id: 59,
+        group: "Group D",
+        stage: "Group Stage",
+        team1: "TUR/ROU/SVK/KOS",
+        team1code: "un",
+        team2: "USA",
+        team2code: "us",
+        stadium: "Los Angeles Stadium",
+        city: "Los Angeles",
+        date: "2026-06-26",
+        time: "05:00"
+    },
+    {
+        id: 60,
+        group: "Group D",
+        stage: "Group Stage",
+        team1: "Paraguay",
+        team1code: "py",
+        team2: "Australia",
+        team2code: "au",
+        stadium: "San Francisco Bay Area Stadium",
+        city: "San Francisco",
+        date: "2026-06-26",
+        time: "05:00"
+    },
+    {
+        id: 61,
+        group: "Group I",
+        stage: "Group Stage",
+        team1: "Norway",
+        team1code: "no",
+        team2: "France",
+        team2code: "fr",
+        stadium: "Boston Stadium",
+        city: "Boston",
+        date: "2026-06-26",
+        time: "22:00"
+    },
+    {
+        id: 62,
+        group: "Group I",
+        stage: "Group Stage",
+        team1: "Senegal",
+        team1code: "sn",
+        team2: "BOL/SUR/IRQ",
+        team2code: "un",
+        stadium: "Toronto Stadium",
+        city: "Toronto",
+        date: "2026-06-26",
+        time: "22:00"
+    },
+    {
+        id: 63,
+        group: "Group H",
+        stage: "Group Stage",
+        team1: "Cape Verde",
+        team1code: "cv",
+        team2: "Saudi Arabia",
+        team2code: "sa",
+        stadium: "Houston Stadium",
+        city: "Houston",
+        date: "2026-06-27",
+        time: "03:00"
+    },
+    {
+        id: 64,
+        group: "Group H",
+        stage: "Group Stage",
+        team1: "Uruguay",
+        team1code: "uy",
+        team2: "Spain",
+        team2code: "es",
+        stadium: "Guadalajara Stadium",
+        city: "Guadalajara",
+        date: "2026-06-27",
+        time: "03:00"
+    },
+    {
+        id: 65,
+        group: "Group G",
+        stage: "Group Stage",
+        team1: "Egypt",
+        team1code: "eg",
+        team2: "Iran",
+        team2code: "ir",
+        stadium: "Seattle Stadium",
+        city: "Seattle",
+        date: "2026-06-27",
+        time: "06:00"
+    },
+    {
+        id: 66,
+        group: "Group G",
+        stage: "Group Stage",
+        team1: "New Zealand",
+        team1code: "nz",
+        team2: "Belgium",
+        team2code: "be",
+        stadium: "BC Place Stadium",
+        city: "Vancouver",
+        date: "2026-06-27",
+        time: "06:00"
+    },
+    {
+        id: 67,
+        group: "Group L",
+        stage: "Group Stage",
+        team1: "Panama",
+        team1code: "pa",
+        team2: "England",
+        team2code: "gb-eng",
+        stadium: "NY/NJ Stadium",
+        city: "New York",
+        date: "2026-06-28",
+        time: "00:00"
+    },
+    {
+        id: 68,
+        group: "Group L",
+        stage: "Group Stage",
+        team1: "Croatia",
+        team1code: "hr",
+        team2: "Ghana",
+        team2code: "gh",
+        stadium: "Philadelphia Stadium",
+        city: "Philadelphia",
+        date: "2026-06-28",
+        time: "00:00"
+    },
+    {
+        id: 69,
+        group: "Group K",
+        stage: "Group Stage",
+        team1: "Colombia",
+        team1code: "co",
+        team2: "Portugal",
+        team2code: "pt",
+        stadium: "Miami Stadium",
+        city: "Miami",
+        date: "2026-06-28",
+        time: "02:30"
+    },
+    {
+        id: 70,
+        group: "Group K",
+        stage: "Group Stage",
+        team1: "NCL/JAM/COD",
+        team1code: "un",
+        team2: "Uzbekistan",
+        team2code: "uz",
+        stadium: "Atlante Stadium",
+        city: "Atlante",
+        date: "2026-06-28",
+        time: "02:30"
+    },
+    {
+        id: 71,
+        group: "Group J",
+        stage: "Group Stage",
+        team1: "Algeria",
+        team1code: "dz",
+        team2: "Austria",
+        team2code: "at",
+        stadium: "Kansas City Stadium",
+        city: "Kansas City",
+        date: "2026-06-28",
+        time: "05:00"
+    },
+    {
+        id: 72,
+        group: "Group J",
+        stage: "Group Stage",
+        team1: "Jordan",
+        team1code: "jo",
+        team2: "Argentina",
+        team2code: "ar",
+        stadium: "Dallas Stadium",
+        city: "Dallas",
+        date: "2026-06-28",
+        time: "05:00"
+    },
+// Round of 32
+    {
+        id: 73,
+        group: "",
+        stage: "Round of 32",
+        team1: "2A",
+        team1code: "un",
+        team2: "2B",
+        team2code: "un",
+        stadium: "Los Angeles Stadium",
+        city: "Los Angeles",
+        date: "2026-06-28",
+        time: "22:00"
+    },
+    {
+        id: 74,
+        group: "",
+        stage: "Round of 32",
+        team1: "1C",
+        team1code: "un",
+        team2: "2F",
+        team2code: "un",
+        stadium: "Houston Stadium",
+        city: "Houston",
+        date: "2026-06-29",
+        time: "20:00"
+    },
+    {
+        id: 75,
+        group: "",
+        stage: "Round of 32",
+        team1: "1E",
+        team1code: "un",
+        team2: "3ABCDF",
+        team2code: "un",
+        stadium: "Boston Stadium",
+        city: "Boston",
+        date: "2026-06-29",
+        time: "23:30"
+    },
+    {
+        id: 76,
+        group: "",
+        stage: "Round of 32",
+        team1: "1F",
+        team1code: "un",
+        team2: "2C",
+        team2code: "un",
+        stadium: "Monterrey Stadium",
+        city: "Monterrey",
+        date: "2026-06-30",
+        time: "04:00"
+    },
+    {
+        id: 77,
+        group: "",
+        stage: "Round of 32",
+        team1: "2E",
+        team1code: "un",
+        team2: "2I",
+        team2code: "un",
+        stadium: "Dallas Stadium",
+        city: "Dallas",
+        date: "2026-06-30",
+        time: "20:00"
+    },
+    {
+        id: 78,
+        group: "",
+        stage: "Round of 32",
+        team1: "1I",
+        team1code: "un",
+        team2: "3CDFGH",
+        team2code: "un",
+        stadium: "NY/NJ Stadium",
+        city: "New York",
+        date: "2026-07-01",
+        time: "00:00"
+    },
+    {
+        id: 79,
+        group: "",
+        stage: "Round of 32",
+        team1: "1A",
+        team1code: "un",
+        team2: "3CEFHI",
+        team2code: "un",
+        stadium: "Mexico City Stadium",
+        city: "Mexico City",
+        date: "2026-07-01",
+        time: "04:00"
+    },
+    {
+        id: 80,
+        group: "",
+        stage: "Round of 32",
+        team1: "1L",
+        team1code: "un",
+        team2: "3EHIJK",
+        team2code: "un",
+        stadium: "Atlante Stadium",
+        city: "Atlante",
+        date: "2026-07-01",
+        time: "19:00"
+    },
+    {
+        id: 81,
+        group: "",
+        stage: "Round of 32",
+        team1: "1G",
+        team1code: "un",
+        team2: "3AEHIJ",
+        team2code: "un",
+        stadium: "Seattle Stadium",
+        city: "Seattle",
+        date: "2026-07-01",
+        time: "23:00"
+    },
+    {
+        id: 82,
+        group: "",
+        stage: "Round of 32",
+        team1: "1D",
+        team1code: "un",
+        team2: "3BEFIJ",
+        team2code: "un",
+        stadium: "San Francisco Bay Area Stadium",
+        city: "San Francisco",
+        date: "2026-07-02",
+        time: "03:00"
+    },
+    {
+        id: 83,
+        group: "",
+        stage: "Round of 32",
+        team1: "1H",
+        team1code: "un",
+        team2: "2J",
+        team2code: "un",
+        stadium: "Los Angeles Stadium",
+        city: "Los Angeles",
+        date: "2026-07-02",
+        time: "22:00"
+    },
+    {
+        id: 84,
+        group: "",
+        stage: "Round of 32",
+        team1: "2K",
+        team1code: "un",
+        team2: "2L",
+        team2code: "un",
+        stadium: "Toronto Stadium",
+        city: "Toronto",
+        date: "2026-07-03",
+        time: "02:00"
+    },
+    {
+        id: 85,
+        group: "",
+        stage: "Round of 32",
+        team1: "1B",
+        team1code: "un",
+        team2: "3EFGIJ",
+        team2code: "un",
+        stadium: "BC Place Stadium",
+        city: "Vancouver",
+        date: "2026-07-03",
+        time: "06:00"
+    },
+    {
+        id: 86,
+        group: "",
+        stage: "Round of 32",
+        team1: "2D",
+        team1code: "un",
+        team2: "2G",
+        team2code: "un",
+        stadium: "Dallas Stadium",
+        city: "Dallas",
+        date: "2026-06-03",
+        time: "21:00"
+    },
+    {
+        id: 87,
+        group: "",
+        stage: "Round of 32",
+        team1: "1J",
+        team1code: "un",
+        team2: "2H",
+        team2code: "un",
+        stadium: "Miami Stadium",
+        city: "Miami",
+        date: "2026-07-04",
+        time: "01:00"
+    },
+    {
+        id: 88,
+        group: "",
+        stage: "Round of 32",
+        team1: "1K",
+        team1code: "un",
+        team2: "3DEIJL",
+        team2code: "un",
+        stadium: "Kansas City Stadium",
+        city: "Kansas City",
+        date: "2026-07-04",
+        time: "04:30"
+    },
+// Round of 16
+    {
+        id: 89,
+        group: "",
+        stage: "Round of 16",
+        team1: "W73",
+        team1code: "un",
+        team2: "W75",
+        team2code: "un",
+        stadium: "Houston Stadium",
+        city: "Houston",
+        date: "2026-07-04",
+        time: "20:00"
+    },
+    {
+        id: 90,
+        group: "",
+        stage: "Round of 16",
+        team1: "W74",
+        team1code: "un",
+        team2: "W77",
+        team2code: "un",
+        stadium: "Philadelphia Stadium",
+        city: "Philadelphia",
+        date: "2026-07-05",
+        time: "00:00"
+    },
+    {
+        id: 91,
+        group: "",
+        stage: "Round of 16",
+        team1: "W76",
+        team1code: "un",
+        team2: "W78",
+        team2code: "un",
+        stadium: "NY/NJ Stadium",
+        city: "New York",
+        date: "2026-07-05",
+        time: "23:00"
+    },
+    {
+        id: 92,
+        group: "",
+        stage: "Round of 16",
+        team1: "W79",
+        team1code: "un",
+        team2: "W80",
+        team2code: "un",
+        stadium: "Mexico City Stadium",
+        city: "Mexico City",
+        date: "2026-07-06",
+        time: "03:00"
+    },
+    {
+        id: 93,
+        group: "",
+        stage: "Round of 16",
+        team1: "W83",
+        team1code: "un",
+        team2: "W84",
+        team2code: "un",
+        stadium: "Dallas Stadium",
+        city: "Dallas",
+        date: "2026-07-06",
+        time: "22:00"
+    },
+    {
+        id: 94,
+        group: "",
+        stage: "Round of 16",
+        team1: "W81",
+        team1code: "un",
+        team2: "W82",
+        team2code: "un",
+        stadium: "Seattle Stadium",
+        city: "Seattle",
+        date: "2026-07-07",
+        time: "03:00"
+    },
+    {
+        id: 95,
+        group: "",
+        stage: "Round of 16",
+        team1: "W86",
+        team1code: "un",
+        team2: "W88",
+        team2code: "un",
+        stadium: "Atlante Stadium",
+        city: "Atlante",
+        date: "2026-07-07",
+        time: "19:00"
+    },
+    {
+        id: 96,
+        group: "",
+        stage: "Round of 16",
+        team1: "W85",
+        team1code: "un",
+        team2: "W87",
+        team2code: "un",
+        stadium: "BC Place Stadium",
+        city: "Vancouver",
+        date: "2026-07-07",
+        time: "23:00"
+    },
+// Quarter Final
+    {
+        id: 97,
+        group: "",
+        stage: "Quarter Final",
+        team1: "W89",
+        team1code: "un",
+        team2: "W90",
+        team2code: "un",
+        stadium: "Boston Stadium",
+        city: "Boston",
+        date: "2026-07-09",
+        time: "23:00"
+    },
+    {
+        id: 98,
+        group: "",
+        stage: "Quarter Final",
+        team1: "W93",
+        team1code: "un",
+        team2: "W94",
+        team2code: "un",
+        stadium: "Los Angeles Stadium",
+        city: "Los Angeles",
+        date: "2026-07-10",
+        time: "22:00"
+    },
+    {
+        id: 99,
+        group: "",
+        stage: "Quarter Final",
+        team1: "W91",
+        team1code: "un",
+        team2: "W92",
+        team2code: "un",
+        stadium: "Miami Stadium",
+        city: "Miami",
+        date: "2026-07-12",
+        time: "00:00"
+    },
+    {
+        id: 100,
+        group: "",
+        stage: "Quarter Final",
+        team1: "W95",
+        team1code: "un",
+        team2: "W96",
+        team2code: "un",
+        stadium: "Kansas City Stadium",
+        city: "Kansas City",
+        date: "2026-07-12",
+        time: "04:00"
+    },
+// Semi Final
+    {
+        id: 101,
+        group: "",
+        stage: "Semi Final",
+        team1: "W97",
+        team1code: "un",
+        team2: "W98",
+        team2code: "un",
+        stadium: "Dallas Stadium",
+        city: "Dallas",
+        date: "2026-07-14",
+        time: "22:00"
+    },
+    {
+        id: 102,
+        group: "",
+        stage: "Semi Final",
+        team1: "W99",
+        team1code: "un",
+        team2: "W100",
+        team2code: "un",
+        stadium: "Atlante Stadium",
+        city: "Atlante",
+        date: "2026-07-15",
+        time: "22:00"
+    },
+// Final & Bronze Medal
+    {
+        id: 103,
+        group: "",
+        stage: "Bronze Medal",
+        team1: "RU101",
+        team1code: "un",
+        team2: "RU102",
+        team2code: "un",
+        stadium: "Miami Stadium",
+        city: "Miami",
+        date: "2026-07-19",
+        time: "00:00"
+    },
+    {
+        id: 104,
+        group: "",
+        stage: "Final",
+        team1: "W101",
+        team1code: "un",
+        team2: "W102",
+        team2code: "un",
+        stadium: "NY/NJ Stadium",
+        city: "New York",
+        date: "2026-07-19",
+        time: "22:00"
+    },
+];
+
+/* ================= RENDER MATCHES ================= */
+
+const matchesContainer = document.getElementById("matchesContainer");
+const stageFilter = document.getElementById("stageFilter");
+const teamFilter = document.getElementById("teamFilter");
+
+function renderMatches(data) {
+    matchesContainer.innerHTML = "";
+
+    if (!data.length) {
+        matchesContainer.innerHTML = `<p style="color:var(--text-dim)">No matches found.</p>`;
+        return;
+    }
+
+    data.forEach(match => {
+        matchesContainer.insertAdjacentHTML("beforeend", `
+            <div class="match-card">
+                <div class="match-header">
+                    <span class="match-number">Match ${match.id}</span>
+                    <span>${match.group}</span>
+                </div>
+
+                <div class="match-teams">
+                    <span>${match.team1}</span>
+                        <span class="zero fi fi-${match.team1code} flag"></span>
+                    <span>vs</span>
+                        <span class="zero fi fi-${match.team2code} flag"></span>
+                    <span>${match.team2}</span>
+                </div>
+
+                <div class="match-info">
+                    <div class="match-stage">${match.stage}</div>
+                    <div>${match.stadium} · ${match.city}</div>
+                    <div>${match.date} | ${match.time}</div>
+                </div>
+            </div>
+        `);
+    });
+}
+
+/* ================= FILTER LOGIC ================= */
+
+function applyFilters() {
+    const stageValue = stageFilter.value;
+    const teamValue = teamFilter.value.toLowerCase();
+
+    const filtered = matchesData.filter(match => {
+        const stageMatch =
+            stageValue === "all" || match.stage === stageValue;
+
+        const teamMatch =
+            match.team1.toLowerCase().includes(teamValue) ||
+            match.team2.toLowerCase().includes(teamValue);
+
+        return stageMatch && teamMatch;
+    });
+
+    renderMatches(filtered);
+}
+
+stageFilter.addEventListener("change", applyFilters);
+teamFilter.addEventListener("input", applyFilters);
+
+/* INIT */
+renderMatches(matchesData);
 
 </script>
 
